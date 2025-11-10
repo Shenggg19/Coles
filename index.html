@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leah A. Coles | My Profile</title>
+
+  <style>
+    :root {
+      --bg: rgb(245, 171, 184);
+      --card-bg: #f8cade;
+      --muted: #555;
+      --accent: #1f1d1d;
+      --max-width: 1100px;
+      --radius: 10px;
+      --gap: 20px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: #222;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    header {
+      border-bottom: 2px solid rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 24px;
+      color: var(--accent);
+    }
+
+    .layout {
+      display: flex;
+      gap: var(--gap);
+      flex-wrap: wrap;
+    }
+
+    .profile {
+      flex: 0 0 320px;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .upload-btn:hover:not(:disabled) {
+      background: #ffffff;
+    }
+    .upload-btn:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    .info h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+    .info p {
+      margin-bottom: 8px;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .description {
+      flex: 1;
+      background: var(--accent);
+      color: white;
+      border-radius: var(--radius);
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      min-height: 300px;
+    }
+    .description h2 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+    .description ul {
+      margin-left: 20px;
+    }
+    .callout {
+      margin-top: 15px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 6px;
+    }
+
+    /* New descriptions grid */
+    .descriptions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--gap);
+      margin-top: 25px;
+    }
+
+    .description-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .description-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .description-card h3 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .description-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 25px;
+      padding: 10px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .layout { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>My Profile</h1>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Left section -->
+    <aside class="profile">
+      <div class="avatar-wrap">
+        <img id="profilePhoto" src="https://via.placeholder.com/140" alt="Profile photo" class="avatar">
+        <input type="file" id="photoInput" accept="myat.jpg"hidden>
+        <button id="uploadBtn" class="upload-btn" onclick="document.getElementById('photoInput').click()">Upload Photo</button>
+      </div>
+
+      <section class="info">
+        <h2>🩶My Personal Info</h2>
+        <p><strong>Name:</strong> Leah A. Coles </p>
+        <p><strong>Age:</strong> 21 </p>
+        <p><strong>Address:</strong> Brgy. Inapoy </p>
+        <p><strong>Status:</strong> Single</p>
+        <small>Last updated: <time datetime="2025-11-09">November 9, 2025</time></small>
+      </section>
+    </aside>
+
+    <!-- Right section -->
+    <section class="description">
+      <h2>🩶About Me:</h2>
+      <p>
+        Hi! I'm <strong>Leah A. Coles</strong> —  I am an IT student from CPSU main campus. I am an introvert person but at the same time im a yapper, i love deep talks that i can learn a lesson.
+         I have a very loving and supportive family in life, and im doing my best so that in the future i can give them the life they deserve.
+      </p>
+
+
+      <p class="callout">
+        ✨ motto in life: Let go and let God.
+      </p>
+    </section>
+  </main>
+
+  <!-- New descriptions grid section -->
+  <section class="container descriptions-grid">
+    <div class="description-card">
+      <h3>Hobbies & Interests:</h3>
+      <ul>
+        <p>️Travelling ✈️️</p>
+        <p>Listening to music 🎶</p>
+        <p>Watching Movies and KDramas 📱</p>
+      </ul>
+    </div>
+    <div class="description-card">
+      <h3>Social Media's</h3>
+      <p><strong>TikTok:</strong> @leah</p>
+      <button class="upload-btn" onclick="window.open('https://www.tiktok.com/@its_eyah4?_r=1&_t=ZS-91FPNI6KpQu', 'blank')">
+        Visit this account
+      </button>
+      <p><strong>Facebook</strong> Leah Coles</p>
+      <button class="upload-btn" onclick="window.open('https://www.facebook.com/leaharturo.coles/', 'blank')">
+         Visit this account
+      </button>
+    </div>
+    <div class="description-card">
+      <h3>Goals</h3>
+      <p>To Graduate 🎓</p>
+      <p>To have a stable job 💻</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Leah A. Coles | All rights reserved.
+  </footer>
+
+  <script>
+    const photoInput = document.getElementById('photoInput');
+    const profilePhoto = document.getElementById('profilePhoto');
+    const uploadBtn = document.getElementById('uploadBtn');
+
+    // Load saved photo from localStorage on page load
+    window.addEventListener('load', () => {
+      const savedPhoto = localStorage.getItem('profilePhoto');
+      if (savedPhoto) {
+        profilePhoto.src = savedPhoto;
+        uploadBtn.disabled = true; // Disable button after first upload
+      }
+    });
+
+    // Update photo, save it, and disable button
+    photoInput.addEventListener('change', function() {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profilePhoto.src = e.target.result;
+          localStorage.setItem('profilePhoto', e.target.result); // Save permanently
+          uploadBtn.disabled = true; // Disable upload after first upload
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Prevent clearing the photo accidentally
+    profilePhoto.addEventListener('error', () => {
+      const savedPhoto = localStorage.getItem('profilePhoto');
+      if (savedPhoto) {
+        profilePhoto.src = savedPhoto;
+      } else {
+        profilePhoto.src = "https://via.placeholder.com/140";
+      }
+    });
+  </script>
+</body>
+</html>
